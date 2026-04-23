@@ -9,13 +9,27 @@ pipeline {
                 echo "Building Successful!"
             }
         }
+        
+        // This is the Parallel Test Stage
         stage('Test') {
-            steps {
-                echo "Testing..."
-                sleep 5
-                echo "Testing Successful!"
+            parallel {
+                stage('Unit Tests') {
+                    steps {
+                        echo "Running Unit Tests..."
+                        sleep 5
+                        echo "Unit Tests Passed!"
+                    }
+                }
+                stage('Integration Tests') {
+                    steps {
+                        echo "Running Integration Tests..."
+                        sleep 5
+                        echo "Integration Tests Passed!"
+                    }
+                }
             }
         }
+
         stage('Deploy') {
             steps {
                 echo "Deploying..."
